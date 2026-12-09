@@ -3,9 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#f8f6f2">
-  <meta name="description" content="An unofficial Shell Brunei driver app concept. Explore sample stations, wallet payments and rewards.">
-  <title>Shell Brunei · Driver App Concept</title>
+  <meta name="theme-color" content="#f3f7f5">
+  <meta name="description" content="Isi dulu is an interactive fuel-station app concept for Brunei. Find nearby stations, compare sample fuel prices, and try wallet payments and rewards.">
+  <meta property="og:title" content="Isi dulu · Fuel Station Demo">
+  <meta property="og:description" content="Find nearby stations, compare sample fuel prices, and try wallet payments and rewards.">
+  <title>Isi dulu · Fuel Station Demo</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2034%2034%22%3E%0A%20%20%3Crect%20width%3D%2234%22%20height%3D%2234%22%20rx%3D%2210%22%20fill%3D%22%2308665d%22/%3E%0A%20%20%3Cg%20transform%3D%22translate%285%205%29%22%20fill%3D%22none%22%20stroke%3D%22%23ffc252%22%20stroke-width%3D%221.75%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%0A%20%20%20%20%3Cpath%20d%3D%22M4%2021h11M6%2021V4h8v17m-8-10h8m0%202h2v4a2%202%200%200%200%204%200v-6l-3-4m1%201-1%203%203%202%22/%3E%0A%20%20%3C/g%3E%0A%3C/svg%3E%0A" type="image/svg+xml">
   <style>
 @font-face {
   font-family: "DM Sans";
@@ -16,24 +19,26 @@
 }
 :root {
   color-scheme: light;
-  --red: #c41925;
-  --red-ink: #a6101d;
-  --yellow: #ffda36;
-  --cream: #fff2b9;
+  --primary: #08665d;
+  --primary-strong: #06433e;
+  --amber: #ffc252;
+  --amber-soft: #fff1cf;
   --white: #fff;
-  --paper: #f8f6f2;
-  --ink: #241d18;
-  --muted: #625a53;
-  --line: #e6dfd6;
-  --soft: #f0ebe3;
-  --green: #146841;
-  --mint: #e5f3e9;
-  --rose: #fbe8e7;
+  --paper: #f3f7f5;
+  --ink: #142c2b;
+  --muted: #506461;
+  --line: #d8e5e0;
+  --soft: #e5efeb;
+  --green: #176543;
+  --mint: #e4f4e9;
+  --rose: #f9e7e7;
+  --danger: #982f3d;
+  --teal-soft: #def3ec;
   --radius: 17px;
   font-family: "DM Sans", system-ui, -apple-system, sans-serif;
   font-size: 14px;
   color: var(--ink);
-  background: #29231c;
+  background: #123532;
 }
 *, *::before, *::after { box-sizing: border-box; }
 body { min-width: 300px; margin: 0; }
@@ -44,7 +49,7 @@ button {
   -webkit-tap-highlight-color: transparent;
 }
 button:focus-visible, a:focus-visible, input:focus-visible {
-  outline: 2px solid var(--red-ink);
+  outline: 2px solid var(--primary-strong);
   outline-offset: 2px;
 }
 button:disabled { cursor: default; opacity: .58; }
@@ -69,7 +74,7 @@ small { font-size: 12px; }
   .app {
     width: 390px;
     height: min(844px, calc(100dvh - 48px));
-    box-shadow: 0 20px 65px #16110b70;
+    box-shadow: 0 20px 65px #031e1c70;
   }
 }
 .header { background: var(--white); padding-top: env(safe-area-inset-top); }
@@ -90,8 +95,17 @@ small { font-size: 12px; }
 .header-title:not(.brand) { max-width: 190px; }
 .header-actions { flex: none; gap: 4px; }
 .bare { border: 0; background: transparent; padding: 0; }
-.brand-mark { width: 32px; height: 32px; flex: none; }
-.brand-mark svg { display: block; width: 100%; height: 100%; }
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--primary);
+  color: var(--amber);
+  flex: none;
+}
+.brand-mark svg { display: block; width: 21px; height: 21px; }
 .icon { width: 1.15em; height: 1.15em; display: inline-block; vertical-align: -.15em; flex: none; }
 .icon svg { display: block; width: 100%; height: 100%; }
 .icon-button {
@@ -105,7 +119,7 @@ small { font-size: 12px; }
   background: var(--soft);
 }
 .icon-button .icon { font-size: 17px; }
-.icon-button.profile { color: var(--red-ink); background: var(--cream); }
+.icon-button.profile { color: var(--primary-strong); background: var(--amber-soft); }
 .segmented {
   display: flex;
   padding: 4px;
@@ -126,12 +140,12 @@ small { font-size: 12px; }
   align-items: center;
   justify-content: center;
 }
-.segmented button[aria-pressed="true"] { background: var(--white); color: var(--red-ink); }
+.segmented button[aria-pressed="true"] { background: var(--white); color: var(--primary-strong); }
 .language button { min-width: 37px; min-height: 36px; font-size: 11px; }
 .visitor-banner {
   padding: 6px 20px;
-  background: var(--cream);
-  color: var(--red-ink);
+  background: var(--amber-soft);
+  color: var(--primary-strong);
   font-size: 12px;
   font-weight: 710;
 }
@@ -155,7 +169,7 @@ small { font-size: 12px; }
 .grow { flex: 1; min-width: 0; }
 .stack { display: grid; gap: 14px; }
 .tight { gap: 5px; }
-.accent { color: var(--red-ink); }
+.accent { color: var(--primary-strong); }
 .card {
   background: var(--white);
   border: 1px solid var(--line);
@@ -172,7 +186,7 @@ small { font-size: 12px; }
   font-weight: 720;
   border: 1px solid transparent;
   border-radius: 12px;
-  background: var(--red);
+  background: var(--primary);
   color: var(--white);
   text-decoration: none;
   text-align: center;
@@ -180,8 +194,8 @@ small { font-size: 12px; }
 .action:hover:not(:disabled) { filter: brightness(.95); }
 .action:active:not(:disabled) { transform: translateY(1px); }
 .action.outline { background: var(--white); color: var(--ink); border-color: var(--line); }
-.action.yellow { background: var(--yellow); color: var(--ink); }
-.action.text { padding-inline: 0; align-self: start; background: transparent; color: var(--red-ink); }
+.action.secondary { background: var(--amber); color: var(--ink); }
+.action.text { padding-inline: 0; align-self: start; background: transparent; color: var(--primary-strong); }
 .full { width: 100%; }
 .inline-title { display: flex; align-items: center; gap: 6px; text-align: start; min-height: 34px; }
 .inline-title:focus-visible { outline-offset: 2px; }
@@ -192,7 +206,7 @@ small { font-size: 12px; }
   isolation: isolate;
   overflow: hidden;
   padding: 17px 14px;
-  background: var(--yellow);
+  background: var(--amber);
 }
 .hero-title h3 { position: relative; margin-top: 4px; }
 .eyebrow {
@@ -203,7 +217,7 @@ small { font-size: 12px; }
   line-height: 1.3;
   text-transform: uppercase;
 }
-.hero-title .eyebrow, .yellow-panel .eyebrow { color: var(--red-ink); }
+.hero-title .eyebrow, .highlight-panel .eyebrow { color: var(--primary-strong); }
 .hero-art { position: absolute; z-index: -1; inset: 0; }
 .hero-art svg { display: block; width: 100%; height: 100%; }
 .hero-body { display: grid; gap: 7px; padding: 12px 13px; }
@@ -219,19 +233,19 @@ small { font-size: 12px; }
   font-weight: 700;
   white-space: nowrap;
 }
-.badge.closed { color: var(--red-ink); background: var(--rose); }
+.badge.closed { color: var(--danger); background: var(--rose); }
 .badge::before, .dot::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; flex: none; }
 .dot::before { width: 8px; height: 8px; background: var(--dot); }
-.dot.red { --dot: var(--red); }
-.dot.yellow { --dot: var(--yellow); }
-.dot.green { --dot: var(--green); }
+.dot.teal { --dot: var(--primary); }
+.dot.amber { --dot: var(--amber); }
+.dot.blue { --dot: #287ca1; }
 .dot.ink { --dot: var(--ink); }
 .toggle-row { display: grid; width: 100%; gap: 8px; }
 .toggle-row button { width: 100%; min-height: 48px; text-align: start; gap: 12px; }
 .toggle-row .icon { font-size: 17px; }
 .switch { width: 44px; height: 25px; border-radius: 16px; background: var(--line); position: relative; flex: none; }
 .switch::after { content: ""; width: 19px; height: 19px; border-radius: 50%; position: absolute; top: 3px; left: 3px; background: var(--white); }
-[aria-checked="true"] .switch { background: var(--red); }
+[aria-checked="true"] .switch { background: var(--primary); }
 [aria-checked="true"] .switch::after { left: 22px; }
 .wallet-glance .action { min-width: 105px; }
 .money { gap: 4px; font-variant-numeric: tabular-nums; white-space: nowrap; }
@@ -243,14 +257,14 @@ small { font-size: 12px; }
   width: 36px;
   height: 36px;
   border-radius: 50%;
-  background: var(--cream);
+  background: var(--amber-soft);
 }
 .tile-icon { width: 42px; height: 42px; border-radius: 12px; font-size: 17px; }
 .round-icon.neutral { background: var(--soft); color: var(--muted); }
 .price-list { padding: 0; overflow: hidden; }
 .price-list > div { padding: 10px 12px; min-height: 40px; }
 .price-list > div + div { border-top: 1px solid var(--line); }
-.price-list .eligible { background: var(--cream); }
+.price-list .eligible { background: var(--amber-soft); }
 .chip {
   display: flex;
   gap: 7px;
@@ -263,14 +277,14 @@ small { font-size: 12px; }
   background: var(--white);
   font-weight: 700;
 }
-.chip[aria-pressed="true"] { color: var(--red-ink); background: var(--cream); border-color: #e0c668; }
+.chip[aria-pressed="true"] { color: var(--primary-strong); background: var(--amber-soft); border-color: #d4a04a; }
 .station-card {
   display: grid;
   width: 100%;
   gap: 5px;
   text-align: start;
 }
-.station-card:hover, .list-item:hover { border-color: #b8aa9a; }
+.station-card:hover, .list-item:hover { border-color: #9fbfb7; }
 .list-item {
   display: flex;
   align-items: center;
@@ -288,7 +302,7 @@ small { font-size: 12px; }
 .summary dt { color: var(--muted); }
 .summary dd { text-align: end; font-weight: 700; white-space: normal; }
 .summary dd .money { justify-content: end; }
-.yellow-panel, .wallet-panel {
+.highlight-panel, .wallet-panel {
   position: relative;
   isolation: isolate;
   overflow: hidden;
@@ -296,7 +310,7 @@ small { font-size: 12px; }
   gap: 8px;
   padding: 14px;
   border-radius: var(--radius);
-  background: var(--cream);
+  background: var(--amber-soft);
 }
 .wallet-panel { background: var(--ink); color: var(--white); }
 .decorated::after {
@@ -310,11 +324,11 @@ small { font-size: 12px; }
   transform: skewX(-29deg);
   background: linear-gradient(90deg, #fff8 0 45%, #fff6 45% 100%);
 }
-.wallet-panel.decorated::after { background: linear-gradient(90deg, #ffc94b13 0 45%, #ffc94b2b 45% 100%); }
-.wallet-panel .eyebrow { color: var(--cream); }
-.wallet-panel .round-icon { background: var(--yellow); color: var(--ink); }
-.points-panel { background: var(--yellow); }
-.points-panel .round-icon { background: var(--white); color: var(--red-ink); }
+.wallet-panel.decorated::after { background: linear-gradient(90deg, #70d8bb17 0 45%, #70d8bb35 45% 100%); }
+.wallet-panel .eyebrow { color: var(--amber-soft); }
+.wallet-panel .round-icon { background: var(--amber); color: var(--ink); }
+.points-panel { background: var(--amber); }
+.points-panel .round-icon { background: var(--white); color: var(--primary-strong); }
 .figure { font-size: 40px; line-height: 1.05; letter-spacing: -.06em; font-weight: 750; }
 .figure small { font-size: 12px; letter-spacing: 0; }
 .medium-figure { font-size: 23px; letter-spacing: -.04em; font-weight: 750; }
@@ -326,10 +340,10 @@ small { font-size: 12px; }
 .transaction p { font-size: 12px; }
 .progress { display: flex; gap: 6px; padding-bottom: 1px; }
 .progress span { flex: 1; height: 4px; border-radius: 4px; background: var(--line); }
-.progress span.done { background: var(--red); }
+.progress span.done { background: var(--primary); }
 .result { display: grid; gap: 8px; padding: 16px; text-align: center; }
 .result .round-icon { width: 58px; height: 58px; margin: 0 auto 3px; background: var(--mint); color: var(--green); font-size: 22px; }
-.result.warn .round-icon { background: var(--rose); color: var(--red-ink); }
+.result.warn .round-icon { background: var(--rose); color: var(--danger); }
 .result .summary { border: 0; text-align: start; padding: 2px 0 0; }
 .reward-card { min-height: 96px; padding: 9px; gap: 12px; }
 .reward-art { flex: none; width: 96px; height: 76px; }
@@ -364,11 +378,11 @@ small { font-size: 12px; }
   font-weight: 700;
   white-space: nowrap;
 }
-.map-pin.closed { color: var(--red-ink); border-color: var(--red-ink); background: var(--rose); }
-.map-label { position: absolute; bottom: 8px; left: 8px; padding: 3px 6px; border-radius: 4px; background: #fffdf5; font-size: 10px; color: var(--muted); }
-.qr-stage { display: grid; place-items: center; min-height: 274px; background: #28211d; color: var(--white); border-radius: var(--radius); }
+.map-pin.closed { color: var(--danger); border-color: var(--danger); background: var(--rose); }
+.map-label { position: absolute; bottom: 8px; left: 8px; padding: 3px 6px; border-radius: 4px; background: #f8fbf7; font-size: 10px; color: var(--muted); }
+.qr-stage { display: grid; place-items: center; min-height: 274px; background: #153a37; color: var(--white); border-radius: var(--radius); }
 .qr-stage figure { display: grid; gap: 17px; margin: 18px 0 0; justify-items: center; }
-.scanner-code { display: block; width: 154px; height: 154px; border: 3px solid var(--yellow); padding: 8px; border-radius: 12px; }
+.scanner-code { display: block; width: 154px; height: 154px; border: 3px solid var(--amber); padding: 8px; border-radius: 12px; }
 .scanner-code svg { display: block; width: 100%; }
 .access { display: grid; gap: 15px; }
 .access label { display: grid; gap: 5px; font-weight: 700; }
@@ -383,8 +397,8 @@ small { font-size: 12px; }
   border-radius: 9px;
 }
 .access input[readonly] { color: var(--muted); }
-.splash { gap: 18px; text-align: center; padding: 20px 14px; background: var(--yellow); align-content: center; height: 100%; }
-.splash-art svg { display: block; width: 100%; }
+.splash { gap: 18px; text-align: center; padding: 20px 14px; background: var(--teal-soft); border-radius: var(--radius); align-content: center; min-height: 100%; }
+.splash-art svg { display: block; width: 100%; border-radius: 12px; }
 .navigation {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -408,8 +422,8 @@ small { font-size: 12px; }
   justify-items: center;
 }
 .navigation button .nav-icon { display: grid; place-items: center; width: 48px; height: 28px; border-radius: 99px; font-size: 17px; }
-.navigation button[aria-current] { color: var(--red-ink); }
-.navigation button[aria-current] .nav-icon { background: var(--cream); }
+.navigation button[aria-current] { color: var(--primary-strong); }
+.navigation button[aria-current] .nav-icon { background: var(--teal-soft); }
 @media (max-width: 345px) {
   .content, .header-row { padding-inline: 13px; }
   .header-row { gap: 5px; }
@@ -524,7 +538,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   <script>
 "use strict";
 
-// Artwork from the Shell Brunei Figma design.
 const icons = {
   "home": "<svg viewBox=\"0 0 24 24\" focusable=\"false\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z\"/></svg>",
   "pin": "<svg viewBox=\"0 0 24 24\" focusable=\"false\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 1 1 16 0Z\"/><circle cx=\"12\" cy=\"10\" r=\"2.5\"/></svg>",
@@ -559,23 +572,22 @@ const icons = {
 };
 
 const figmaArt = {
-  "brand": "<svg viewBox=\"0 0 32 32\" focusable=\"false\" ><g transform=\"scale(1)\"><path d=\"M6 24 2.2 19.5v-3.2A13.8 13.8 0 0 1 16 2.5a13.8 13.8 0 0 1 13.8 13.8v3.2L26 24v4h-7l-3 1.5L13 28H6z\" fill=\"#FFDA36\" stroke=\"#C41925\" stroke-width=\"2\" stroke-linejoin=\"round\"/><path d=\"m6 24 5 .5-6-10m21 9.5-5 .5 6-10M16 26V6m-2 20L10 7.8M18 26l4-18.2\" fill=\"none\" stroke=\"#C41925\" stroke-width=\"1.2\" stroke-linecap=\"round\"/></g></svg>",
-  "hero": "<svg viewBox=\"0 0 350 82\" focusable=\"false\" ><rect width=\"350\" height=\"82\" fill=\"#FFDA36\"/><path d=\"M206 0H350L294 82H152Z\" fill=\"#FFE775\"/><path d=\"M307 0h43v82h-98z\" fill=\"#FFEB8E\"/><path d=\"M171 74h179v8H166z\" fill=\"#EBC52E\"/><path d=\"m185 26 126 0 25 10H173z\" fill=\"#FFFCF3\"/><path d=\"M173 36h163v6H173z\" fill=\"#C41925\"/><path d=\"M173 42h163v4H173z\" fill=\"#F5B82A\"/><path d=\"M188 46h5v28h-5zm132 0h5v28h-5z\" fill=\"#FFF8DD\"/><rect x=\"236\" y=\"50\" width=\"25\" height=\"25\" rx=\"2\" fill=\"#FFFCF3\"/><rect x=\"240\" y=\"55\" width=\"17\" height=\"6\" rx=\"1\" fill=\"#422A25\"/><path d=\"M236 72h25v3h-25z\" fill=\"#C41925\"/><path d=\"M261 57h6v13h-3v-8h-3z\" fill=\"#422A25\"/><path d=\"m276 65 9-12h23l10 12 7 3v6h-54v-6z\" fill=\"#A6101D\"/><path d=\"m283 64 5-8h17l7 8z\" fill=\"#FFF2B9\"/><circle cx=\"283\" cy=\"74\" r=\"5\" fill=\"#422A25\"/><circle cx=\"314\" cy=\"74\" r=\"5\" fill=\"#422A25\"/></svg>",
-  "splash": "<svg viewBox=\"0 0 390 290\" focusable=\"false\" ><defs><linearGradient id=\"h\"><stop stop-color=\"#FFEDA0\"/><stop offset=\"1\" stop-color=\"#FFDD50\"/></linearGradient></defs><circle cx=\"196\" cy=\"129\" r=\"122\" fill=\"url(#h)\"/><path d=\"M0 218h390v72H0z\" fill=\"#F2C632\"/><path d=\"M13 245H376m-336 26h310\" stroke=\"#FFE683\" stroke-width=\"3\"/><path d=\"m61 109 35-26h202l34 26z\" fill=\"#FFFDF3\"/><path d=\"M61 109h271v10H61z\" fill=\"#C41925\"/><path d=\"M61 119h271v7H61z\" fill=\"#EFB622\"/><path d=\"M77 126h12v86H77zm227 0h12v86h-12z\" fill=\"#FFFDF3\"/><rect x=\"127\" y=\"144\" width=\"34\" height=\"63\" rx=\"5\" fill=\"#FFFDF3\"/><path d=\"M127 197h34v10h-34z\" fill=\"#C41925\"/><rect x=\"134\" y=\"151\" width=\"20\" height=\"15\" rx=\"2\" fill=\"#34271E\"/><path d=\"M161 156h9v31h-5v-23h-4\" fill=\"#34271E\"/><ellipse cx=\"251\" cy=\"214\" rx=\"69\" ry=\"8\" fill=\"#D1A723\"/><path d=\"m198 184 18-25h51l24 25 19 8v15H180v-15z\" fill=\"#C41925\"/><path d=\"m208 183 13-19h44l18 19z\" fill=\"#FFF1B4\"/><path d=\"M242 164v19\" stroke=\"#C41925\" stroke-width=\"3\"/><circle cx=\"210\" cy=\"208\" r=\"12\" fill=\"#34271E\"/><circle cx=\"279\" cy=\"208\" r=\"12\" fill=\"#34271E\"/><circle cx=\"210\" cy=\"208\" r=\"5\" fill=\"#F3D1A1\"/><circle cx=\"279\" cy=\"208\" r=\"5\" fill=\"#F3D1A1\"/><path d=\"M341 66v21m-10-10h21M53 69v15m-7-8h15\" stroke=\"#FFF9D3\" stroke-width=\"3\" stroke-linecap=\"round\"/></svg>",
+  "hero": "<svg viewBox=\"0 0 350 82\" focusable=\"false\" ><rect width=\"350\" height=\"82\" fill=\"#DAF1E9\"/><path d=\"M206 0H350L294 82H152Z\" fill=\"#BCE4D9\"/><path d=\"M307 0h43v82h-98z\" fill=\"#A9DCCD\"/><path d=\"M171 74h179v8H166z\" fill=\"#82B5AA\"/><path d=\"m185 26 126 0 25 10H173z\" fill=\"#FFFCF4\"/><path d=\"M173 36h163v6H173z\" fill=\"#08665D\"/><path d=\"M173 42h163v4H173z\" fill=\"#FFBC4D\"/><path d=\"M188 46h5v28h-5zm132 0h5v28h-5z\" fill=\"#E8F7EF\"/><rect x=\"236\" y=\"50\" width=\"25\" height=\"25\" rx=\"2\" fill=\"#FFFCF4\"/><rect x=\"240\" y=\"55\" width=\"17\" height=\"6\" rx=\"1\" fill=\"#173A36\"/><path d=\"M236 72h25v3h-25z\" fill=\"#08665D\"/><path d=\"M261 57h6v13h-3v-8h-3z\" fill=\"#173A36\"/><path d=\"m276 65 9-12h23l10 12 7 3v6h-54v-6z\" fill=\"#08665D\"/><path d=\"m283 64 5-8h17l7 8z\" fill=\"#FDE0A5\"/><circle cx=\"283\" cy=\"74\" r=\"5\" fill=\"#173A36\"/><circle cx=\"314\" cy=\"74\" r=\"5\" fill=\"#173A36\"/></svg>",
+  "splash": "<svg viewBox=\"0 0 390 290\" focusable=\"false\" ><defs><linearGradient id=\"h\"><stop stop-color=\"#C1EADD\"/><stop offset=\"1\" stop-color=\"#8ECDBD\"/></linearGradient></defs><circle cx=\"196\" cy=\"129\" r=\"122\" fill=\"url(#h)\"/><path d=\"M0 218h390v72H0z\" fill=\"#A7D5C9\"/><path d=\"M13 245H376m-336 26h310\" stroke=\"#DAF1E9\" stroke-width=\"3\"/><path d=\"m61 109 35-26h202l34 26z\" fill=\"#FFFCF4\"/><path d=\"M61 109h271v10H61z\" fill=\"#08665D\"/><path d=\"M61 119h271v7H61z\" fill=\"#FFBC4D\"/><path d=\"M77 126h12v86H77zm227 0h12v86h-12z\" fill=\"#FFFCF4\"/><rect x=\"127\" y=\"144\" width=\"34\" height=\"63\" rx=\"5\" fill=\"#FFFCF4\"/><path d=\"M127 197h34v10h-34z\" fill=\"#08665D\"/><rect x=\"134\" y=\"151\" width=\"20\" height=\"15\" rx=\"2\" fill=\"#173A36\"/><path d=\"M161 156h9v31h-5v-23h-4\" fill=\"#173A36\"/><ellipse cx=\"251\" cy=\"214\" rx=\"69\" ry=\"8\" fill=\"#6FAA9E\"/><path d=\"m198 184 18-25h51l24 25 19 8v15H180v-15z\" fill=\"#08665D\"/><path d=\"m208 183 13-19h44l18 19z\" fill=\"#FDE0A5\"/><path d=\"M242 164v19\" stroke=\"#08665D\" stroke-width=\"3\"/><circle cx=\"210\" cy=\"208\" r=\"12\" fill=\"#173A36\"/><circle cx=\"279\" cy=\"208\" r=\"12\" fill=\"#173A36\"/><circle cx=\"210\" cy=\"208\" r=\"5\" fill=\"#AFD5C9\"/><circle cx=\"279\" cy=\"208\" r=\"5\" fill=\"#AFD5C9\"/><path d=\"M341 66v21m-10-10h21M53 69v15m-7-8h15\" stroke=\"#FDF0C9\" stroke-width=\"3\" stroke-linecap=\"round\"/></svg>",
   "map": "<svg viewBox=\"0 0 350 308\" focusable=\"false\" ><g transform=\"scale(1 1)\"><rect width=\"350\" height=\"308\" fill=\"#CFE7EC\"/><path d=\"M0 140Q59 110 89 66 100 54 127 39L167 32 193 42 209 27 245 43 251 77 286 75 283 116 264 126 266 153 240 157 230 180 206 188 203 231 155 255 127 268 98 308H0Z\" fill=\"#DFE7D4\" stroke=\"#ACC8BB\" stroke-width=\"2\"/><path d=\"M242 193l18-20 32 13 24-8 34 23v107H209l20-38-8-41z\" fill=\"#DFE7D4\" stroke=\"#ACC8BB\" stroke-width=\"2\"/><path d=\"M5 288Q47 234 45 177 89 157 103 108L132 69l56-16 33 24 11 62-27 18 19 41M82 184l34 33 85-10m49 65 22-44 42-21\" fill=\"none\" stroke=\"#B5C5A8\" stroke-width=\"8\" stroke-linecap=\"round\"/><path d=\"M5 288Q47 234 45 177 89 157 103 108L132 69l56-16 33 24 11 62-27 18 19 41M82 184l34 33 85-10m49 65 22-44 42-21\" fill=\"none\" stroke=\"#FFFEF5\" stroke-width=\"5\" stroke-linecap=\"round\"/><path d=\"m232 139 9 19 27 33\" fill=\"none\" stroke=\"#FFFEF5\" stroke-width=\"4\" stroke-dasharray=\"5 4\"/><path d=\"M27 218l27-7 12 21 4 34-15 34H5l18-28zM93 145l17-21 26-9 12 36-23 25zM124 255l27-24 39 2-16 17-41 21zm152 23 18-34 34 10-5 54h-55z\" fill=\"#CFDFC2\"/></g></svg>",
   "qr": "<svg viewBox=\"0 0 132 132\" focusable=\"false\" ><g transform=\"scale(1.0076335877862594 1.0076335877862594)\"><rect width=\"131\" height=\"131\" rx=\"10\" fill=\"white\"/><g fill=\"#24201D\"><rect x=\"63\" y=\"13\" width=\"5\" height=\"5\"/><rect x=\"73\" y=\"13\" width=\"5\" height=\"5\"/><rect x=\"53\" y=\"18\" width=\"5\" height=\"5\"/><rect x=\"68\" y=\"18\" width=\"5\" height=\"5\"/><rect x=\"53\" y=\"23\" width=\"5\" height=\"5\"/><rect x=\"68\" y=\"23\" width=\"5\" height=\"5\"/><rect x=\"73\" y=\"23\" width=\"5\" height=\"5\"/><rect x=\"53\" y=\"28\" width=\"5\" height=\"5\"/><rect x=\"63\" y=\"38\" width=\"5\" height=\"5\"/><rect x=\"68\" y=\"38\" width=\"5\" height=\"5\"/><rect x=\"73\" y=\"38\" width=\"5\" height=\"5\"/><rect x=\"63\" y=\"43\" width=\"5\" height=\"5\"/><rect x=\"63\" y=\"48\" width=\"5\" height=\"5\"/><rect x=\"73\" y=\"48\" width=\"5\" height=\"5\"/><rect x=\"18\" y=\"53\" width=\"5\" height=\"5\"/><rect x=\"33\" y=\"53\" width=\"5\" height=\"5\"/><rect x=\"43\" y=\"53\" width=\"5\" height=\"5\"/><rect x=\"53\" y=\"53\" width=\"5\" height=\"5\"/><rect x=\"68\" y=\"53\" width=\"5\" height=\"5\"/><rect x=\"78\" y=\"53\" width=\"5\" height=\"5\"/><rect x=\"88\" y=\"53\" width=\"5\" height=\"5\"/><rect x=\"103\" y=\"53\" width=\"5\" height=\"5\"/><rect x=\"113\" y=\"53\" width=\"5\" height=\"5\"/><rect x=\"18\" y=\"58\" width=\"5\" height=\"5\"/><rect x=\"33\" y=\"58\" width=\"5\" height=\"5\"/><rect x=\"38\" y=\"58\" width=\"5\" height=\"5\"/><rect x=\"53\" y=\"58\" width=\"5\" height=\"5\"/><rect x=\"68\" y=\"58\" width=\"5\" height=\"5\"/><rect x=\"73\" y=\"58\" width=\"5\" height=\"5\"/><rect x=\"88\" y=\"58\" width=\"5\" height=\"5\"/><rect x=\"103\" y=\"58\" width=\"5\" height=\"5\"/><rect x=\"108\" y=\"58\" width=\"5\" height=\"5\"/><rect x=\"13\" y=\"63\" width=\"5\" height=\"5\"/><rect x=\"18\" y=\"63\" width=\"5\" height=\"5\"/><rect x=\"43\" y=\"63\" width=\"5\" height=\"5\"/><rect x=\"48\" y=\"63\" width=\"5\" height=\"5\"/><rect x=\"53\" y=\"63\" width=\"5\" height=\"5\"/><rect x=\"78\" y=\"63\" width=\"5\" height=\"5\"/><rect x=\"83\" y=\"63\" width=\"5\" height=\"5\"/><rect x=\"88\" y=\"63\" width=\"5\" height=\"5\"/><rect x=\"113\" y=\"63\" width=\"5\" height=\"5\"/><rect x=\"28\" y=\"73\" width=\"5\" height=\"5\"/><rect x=\"33\" y=\"73\" width=\"5\" height=\"5\"/><rect x=\"38\" y=\"73\" width=\"5\" height=\"5\"/><rect x=\"63\" y=\"73\" width=\"5\" height=\"5\"/><rect x=\"68\" y=\"73\" width=\"5\" height=\"5\"/><rect x=\"73\" y=\"73\" width=\"5\" height=\"5\"/><rect x=\"98\" y=\"73\" width=\"5\" height=\"5\"/><rect x=\"103\" y=\"73\" width=\"5\" height=\"5\"/><rect x=\"108\" y=\"73\" width=\"5\" height=\"5\"/><rect x=\"63\" y=\"78\" width=\"5\" height=\"5\"/><rect x=\"78\" y=\"78\" width=\"5\" height=\"5\"/><rect x=\"83\" y=\"78\" width=\"5\" height=\"5\"/><rect x=\"98\" y=\"78\" width=\"5\" height=\"5\"/><rect x=\"113\" y=\"78\" width=\"5\" height=\"5\"/><rect x=\"63\" y=\"83\" width=\"5\" height=\"5\"/><rect x=\"73\" y=\"83\" width=\"5\" height=\"5\"/><rect x=\"83\" y=\"83\" width=\"5\" height=\"5\"/><rect x=\"98\" y=\"83\" width=\"5\" height=\"5\"/><rect x=\"108\" y=\"83\" width=\"5\" height=\"5\"/><rect x=\"53\" y=\"88\" width=\"5\" height=\"5\"/><rect x=\"68\" y=\"88\" width=\"5\" height=\"5\"/><rect x=\"78\" y=\"88\" width=\"5\" height=\"5\"/><rect x=\"88\" y=\"88\" width=\"5\" height=\"5\"/><rect x=\"103\" y=\"88\" width=\"5\" height=\"5\"/><rect x=\"113\" y=\"88\" width=\"5\" height=\"5\"/><rect x=\"53\" y=\"93\" width=\"5\" height=\"5\"/><rect x=\"68\" y=\"93\" width=\"5\" height=\"5\"/><rect x=\"73\" y=\"93\" width=\"5\" height=\"5\"/><rect x=\"88\" y=\"93\" width=\"5\" height=\"5\"/><rect x=\"103\" y=\"93\" width=\"5\" height=\"5\"/><rect x=\"108\" y=\"93\" width=\"5\" height=\"5\"/><rect x=\"53\" y=\"98\" width=\"5\" height=\"5\"/><rect x=\"78\" y=\"98\" width=\"5\" height=\"5\"/><rect x=\"83\" y=\"98\" width=\"5\" height=\"5\"/><rect x=\"88\" y=\"98\" width=\"5\" height=\"5\"/><rect x=\"113\" y=\"98\" width=\"5\" height=\"5\"/><rect x=\"63\" y=\"108\" width=\"5\" height=\"5\"/><rect x=\"68\" y=\"108\" width=\"5\" height=\"5\"/><rect x=\"73\" y=\"108\" width=\"5\" height=\"5\"/><rect x=\"98\" y=\"108\" width=\"5\" height=\"5\"/><rect x=\"103\" y=\"108\" width=\"5\" height=\"5\"/><rect x=\"108\" y=\"108\" width=\"5\" height=\"5\"/><rect x=\"63\" y=\"113\" width=\"5\" height=\"5\"/><rect x=\"78\" y=\"113\" width=\"5\" height=\"5\"/><rect x=\"83\" y=\"113\" width=\"5\" height=\"5\"/><rect x=\"98\" y=\"113\" width=\"5\" height=\"5\"/><rect x=\"113\" y=\"113\" width=\"5\" height=\"5\"/><rect x=\"13\" y=\"13\" width=\"35\" height=\"35\"/><rect x=\"18\" y=\"18\" width=\"25\" height=\"25\" fill=\"white\"/><rect x=\"23\" y=\"23\" width=\"15\" height=\"15\"/><rect x=\"83\" y=\"13\" width=\"35\" height=\"35\"/><rect x=\"88\" y=\"18\" width=\"25\" height=\"25\" fill=\"white\"/><rect x=\"93\" y=\"23\" width=\"15\" height=\"15\"/><rect x=\"13\" y=\"83\" width=\"35\" height=\"35\"/><rect x=\"18\" y=\"88\" width=\"25\" height=\"25\" fill=\"white\"/><rect x=\"23\" y=\"93\" width=\"15\" height=\"15\"/></g></g></svg>",
   "rewards": {
     "latte": {
-      "small": "<svg viewBox=\"0 0 96 76\" focusable=\"false\" ><rect width=\"96\" height=\"76\" rx=\"12\" fill=\"#F5E6D4\"/><g transform=\"translate(-9 0)\"><ellipse cx=\"57\" cy=\"65\" rx=\"26\" ry=\"5\" fill=\"#DDC4AF\"/><path d=\"m43 25 5 36h19l6-36z\" fill=\"#FFFAEE\" stroke=\"#6D4730\" stroke-width=\"1.5\"/><path d=\"m46 36 3 23h17l4-23z\" fill=\"#9C603B\"/><path d=\"m49 39 2 8 5-2-1-8zm10 6 4 6 5-3-2-7z\" fill=\"#C88F65\"/><rect x=\"39\" y=\"23\" width=\"38\" height=\"6\" rx=\"3\" fill=\"#744B36\"/><path d=\"m57 22 8-12h8\" fill=\"none\" stroke=\"#C41925\" stroke-width=\"2.5\" stroke-linecap=\"round\"/></g></svg>",
-      "large": "<svg viewBox=\"0 0 350 146\" focusable=\"false\" ><rect width=\"350\" height=\"146\" rx=\"12\" fill=\"#F5E6D4\"/><g transform=\"translate(118 35)\"><ellipse cx=\"57\" cy=\"65\" rx=\"26\" ry=\"5\" fill=\"#DDC4AF\"/><path d=\"m43 25 5 36h19l6-36z\" fill=\"#FFFAEE\" stroke=\"#6D4730\" stroke-width=\"1.5\"/><path d=\"m46 36 3 23h17l4-23z\" fill=\"#9C603B\"/><path d=\"m49 39 2 8 5-2-1-8zm10 6 4 6 5-3-2-7z\" fill=\"#C88F65\"/><rect x=\"39\" y=\"23\" width=\"38\" height=\"6\" rx=\"3\" fill=\"#744B36\"/><path d=\"m57 22 8-12h8\" fill=\"none\" stroke=\"#C41925\" stroke-width=\"2.5\" stroke-linecap=\"round\"/></g></svg>"
+      "small": "<svg viewBox=\"0 0 96 76\" focusable=\"false\" ><rect width=\"96\" height=\"76\" rx=\"12\" fill=\"#F5E6D4\"/><g transform=\"translate(-9 0)\"><ellipse cx=\"57\" cy=\"65\" rx=\"26\" ry=\"5\" fill=\"#DDC4AF\"/><path d=\"m43 25 5 36h19l6-36z\" fill=\"#FFFAEE\" stroke=\"#6D4730\" stroke-width=\"1.5\"/><path d=\"m46 36 3 23h17l4-23z\" fill=\"#9C603B\"/><path d=\"m49 39 2 8 5-2-1-8zm10 6 4 6 5-3-2-7z\" fill=\"#C88F65\"/><rect x=\"39\" y=\"23\" width=\"38\" height=\"6\" rx=\"3\" fill=\"#744B36\"/><path d=\"m57 22 8-12h8\" fill=\"none\" stroke=\"#08665D\" stroke-width=\"2.5\" stroke-linecap=\"round\"/></g></svg>",
+      "large": "<svg viewBox=\"0 0 350 146\" focusable=\"false\" ><rect width=\"350\" height=\"146\" rx=\"12\" fill=\"#F5E6D4\"/><g transform=\"translate(118 35)\"><ellipse cx=\"57\" cy=\"65\" rx=\"26\" ry=\"5\" fill=\"#DDC4AF\"/><path d=\"m43 25 5 36h19l6-36z\" fill=\"#FFFAEE\" stroke=\"#6D4730\" stroke-width=\"1.5\"/><path d=\"m46 36 3 23h17l4-23z\" fill=\"#9C603B\"/><path d=\"m49 39 2 8 5-2-1-8zm10 6 4 6 5-3-2-7z\" fill=\"#C88F65\"/><rect x=\"39\" y=\"23\" width=\"38\" height=\"6\" rx=\"3\" fill=\"#744B36\"/><path d=\"m57 22 8-12h8\" fill=\"none\" stroke=\"#08665D\" stroke-width=\"2.5\" stroke-linecap=\"round\"/></g></svg>"
     },
     "chips": {
-      "small": "<svg viewBox=\"0 0 96 76\" focusable=\"false\" ><rect width=\"96\" height=\"76\" rx=\"12\" fill=\"#FFF0B4\"/><g transform=\"translate(-9 0)\"><ellipse cx=\"57\" cy=\"65\" rx=\"27\" ry=\"5\" fill=\"#E8D29A\"/><path d=\"m36 18 6 7-2 28-4 7h42l-4-7-2-28 6-7z\" fill=\"#C41925\"/><path d=\"M40 30h34l1 21H39z\" fill=\"#FFC933\"/><ellipse cx=\"57\" cy=\"40\" rx=\"10\" ry=\"7\" transform=\"rotate(-12 57 40)\" fill=\"#FFF0A3\"/><path d=\"M48 41q9-5 17 0\" fill=\"none\" stroke=\"#D28A2C\" stroke-width=\"1.2\"/><path d=\"M39 21h36m-36 36h36\" stroke=\"#84171C\" stroke-width=\"1.4\"/></g></svg>",
-      "large": "<svg viewBox=\"0 0 350 146\" focusable=\"false\" ><rect width=\"350\" height=\"146\" rx=\"12\" fill=\"#FFF0B4\"/><g transform=\"translate(118 35)\"><ellipse cx=\"57\" cy=\"65\" rx=\"27\" ry=\"5\" fill=\"#E8D29A\"/><path d=\"m36 18 6 7-2 28-4 7h42l-4-7-2-28 6-7z\" fill=\"#C41925\"/><path d=\"M40 30h34l1 21H39z\" fill=\"#FFC933\"/><ellipse cx=\"57\" cy=\"40\" rx=\"10\" ry=\"7\" transform=\"rotate(-12 57 40)\" fill=\"#FFF0A3\"/><path d=\"M48 41q9-5 17 0\" fill=\"none\" stroke=\"#D28A2C\" stroke-width=\"1.2\"/><path d=\"M39 21h36m-36 36h36\" stroke=\"#84171C\" stroke-width=\"1.4\"/></g></svg>"
+      "small": "<svg viewBox=\"0 0 96 76\" focusable=\"false\" ><rect width=\"96\" height=\"76\" rx=\"12\" fill=\"#FFF1CF\"/><g transform=\"translate(-9 0)\"><ellipse cx=\"57\" cy=\"65\" rx=\"27\" ry=\"5\" fill=\"#E8D29A\"/><path d=\"m36 18 6 7-2 28-4 7h42l-4-7-2-28 6-7z\" fill=\"#08665D\"/><path d=\"M40 30h34l1 21H39z\" fill=\"#FFC252\"/><ellipse cx=\"57\" cy=\"40\" rx=\"10\" ry=\"7\" transform=\"rotate(-12 57 40)\" fill=\"#FFF0A3\"/><path d=\"M48 41q9-5 17 0\" fill=\"none\" stroke=\"#AF711F\" stroke-width=\"1.2\"/><path d=\"M39 21h36m-36 36h36\" stroke=\"#06433E\" stroke-width=\"1.4\"/></g></svg>",
+      "large": "<svg viewBox=\"0 0 350 146\" focusable=\"false\" ><rect width=\"350\" height=\"146\" rx=\"12\" fill=\"#FFF1CF\"/><g transform=\"translate(118 35)\"><ellipse cx=\"57\" cy=\"65\" rx=\"27\" ry=\"5\" fill=\"#E8D29A\"/><path d=\"m36 18 6 7-2 28-4 7h42l-4-7-2-28 6-7z\" fill=\"#08665D\"/><path d=\"M40 30h34l1 21H39z\" fill=\"#FFC252\"/><ellipse cx=\"57\" cy=\"40\" rx=\"10\" ry=\"7\" transform=\"rotate(-12 57 40)\" fill=\"#FFF0A3\"/><path d=\"M48 41q9-5 17 0\" fill=\"none\" stroke=\"#AF711F\" stroke-width=\"1.2\"/><path d=\"M39 21h36m-36 36h36\" stroke=\"#06433E\" stroke-width=\"1.4\"/></g></svg>"
     },
     "tote": {
-      "small": "<svg viewBox=\"0 0 96 76\" focusable=\"false\" ><rect width=\"96\" height=\"76\" rx=\"12\" fill=\"#F9E0D9\"/><g transform=\"translate(-9 0)\"><ellipse cx=\"57\" cy=\"66\" rx=\"28\" ry=\"5\" fill=\"#DFC2B7\"/><path d=\"M47 30v-9a10 10 0 0 1 20 0v9\" fill=\"none\" stroke=\"#A6101D\" stroke-width=\"3\"/><path d=\"M39 28h36l5 34H34z\" fill=\"#FFF8D7\" stroke=\"#A6101D\" stroke-width=\"1.3\"/><path d=\"M49 48a8 8 0 1 1 16 0l-3 6H52z\" fill=\"#FFDA36\" stroke=\"#A6101D\" stroke-width=\"1.5\"/><path d=\"m54 48 3 6 3-6m-3-6v11\" fill=\"none\" stroke=\"#A6101D\" stroke-width=\"1\"/></g></svg>",
-      "large": "<svg viewBox=\"0 0 350 146\" focusable=\"false\" ><rect width=\"350\" height=\"146\" rx=\"12\" fill=\"#F9E0D9\"/><g transform=\"translate(118 35)\"><ellipse cx=\"57\" cy=\"66\" rx=\"28\" ry=\"5\" fill=\"#DFC2B7\"/><path d=\"M47 30v-9a10 10 0 0 1 20 0v9\" fill=\"none\" stroke=\"#A6101D\" stroke-width=\"3\"/><path d=\"M39 28h36l5 34H34z\" fill=\"#FFF8D7\" stroke=\"#A6101D\" stroke-width=\"1.3\"/><path d=\"M49 48a8 8 0 1 1 16 0l-3 6H52z\" fill=\"#FFDA36\" stroke=\"#A6101D\" stroke-width=\"1.5\"/><path d=\"m54 48 3 6 3-6m-3-6v11\" fill=\"none\" stroke=\"#A6101D\" stroke-width=\"1\"/></g></svg>"
+      "small": "<svg viewBox=\"0 0 96 76\" focusable=\"false\" ><rect width=\"96\" height=\"76\" rx=\"12\" fill=\"#DDF1E9\"/><g transform=\"translate(-9 0)\"><ellipse cx=\"57\" cy=\"66\" rx=\"28\" ry=\"5\" fill=\"#BDD7CE\"/><path d=\"M47 30v-9a10 10 0 0 1 20 0v9\" fill=\"none\" stroke=\"#08665D\" stroke-width=\"3\"/><path d=\"M39 28h36l5 34H34z\" fill=\"#FFFCF4\" stroke=\"#08665D\" stroke-width=\"1.3\"/><g transform=\"translate(47 38) scale(.83)\" fill=\"none\" stroke=\"#08665D\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 21h11M6 21V4h8v17m-8-10h8m0 2h2v4a2 2 0 0 0 4 0v-6l-3-4m1 1-1 3 3 2\"/></g></g></svg>",
+      "large": "<svg viewBox=\"0 0 350 146\" focusable=\"false\" ><rect width=\"350\" height=\"146\" rx=\"12\" fill=\"#DDF1E9\"/><g transform=\"translate(118 35)\"><ellipse cx=\"57\" cy=\"66\" rx=\"28\" ry=\"5\" fill=\"#BDD7CE\"/><path d=\"M47 30v-9a10 10 0 0 1 20 0v9\" fill=\"none\" stroke=\"#08665D\" stroke-width=\"3\"/><path d=\"M39 28h36l5 34H34z\" fill=\"#FFFCF4\" stroke=\"#08665D\" stroke-width=\"1.3\"/><g transform=\"translate(47 38) scale(.83)\" fill=\"none\" stroke=\"#08665D\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 21h11M6 21V4h8v17m-8-10h8m0 2h2v4a2 2 0 0 0 4 0v-6l-3-4m1 1-1 3 3 2\"/></g></g></svg>"
     }
   }
 };
@@ -584,19 +596,19 @@ const figmaArt = {
 "use strict";
 
 const fuel = [
-  { name: "Shell V-Power", short: "V-Power", price: 135, color: "red" },
-  { name: "Premium 97", short: "Premium 97", price: 53, color: "yellow" },
-  { name: "Regular 92", short: "Regular 92", price: 36, color: "green" },
+  { name: "Performance fuel", short: "Performance fuel", price: 135, color: "teal" },
+  { name: "Premium 97", short: "Premium 97", price: 53, color: "amber" },
+  { name: "Regular 92", short: "Regular 92", price: 36, color: "blue" },
   { name: "Diesel", short: "Diesel", price: 31, color: "ink" }
 ];
 
 const stations = [
-  { name: "Shell Gadong", area: "Gadong", district: "Brunei-Muara", distance: "1.2", time: "4", hours: "06:00–22:00", weekend: "07:00–22:00", fuels: [0,1,2,3], open: true, amen: "Shell Select · Toilets · Air & water", map: [205, 130] },
-  { name: "Shell Kiulap", area: "Kiulap", district: "Brunei-Muara", distance: "2.8", time: "7", hours: "06:00–09:00", weekend: "07:00–09:00", fuels: [1,2,3], open: false, amen: "Toilets · Air & water", map: [257, 192] },
-  { name: "Shell Jerudong", area: "Jerudong", district: "Brunei-Muara", distance: "13.4", time: "19", hours: "06:00–23:00", weekend: "07:00–23:00", fuels: [0,1,3], open: true, amen: "Shell Select · Toilets · Air & water", map: [121, 83] },
-  { name: "Shell Tutong", area: "Pekan Tutong", district: "Tutong", distance: "39.0", time: "35", hours: "07:00–20:00", weekend: "07:00–20:00", fuels: [1,2,3], open: true, amen: "Shop · Air & water", map: [61, 151] },
-  { name: "Shell Bangar", area: "Bangar", district: "Temburong", distance: "46.5", time: "42", hours: "06:00–09:00", weekend: "07:00–09:00", fuels: [0,1,3], open: false, amen: "Toilets · Air & water", map: [255, 253] },
-  { name: "Shell Seria", area: "Seria", district: "Belait", distance: "94.2", time: "72", hours: "07:00–21:00", weekend: "07:00–21:00", fuels: [0,1,3], open: true, amen: "Shell Select · Toilets", map: [10, 248] }
+  { name: "Gadong", area: "Gadong", district: "Brunei-Muara", distance: "1.2", time: "4", hours: "06:00–22:00", weekend: "07:00–22:00", fuels: [0,1,2,3], open: true, amen: "Station Shop · Toilets · Air & water", map: [205, 130] },
+  { name: "Kiulap", area: "Kiulap", district: "Brunei-Muara", distance: "2.8", time: "7", hours: "06:00–09:00", weekend: "07:00–09:00", fuels: [1,2,3], open: false, amen: "Toilets · Air & water", map: [257, 192] },
+  { name: "Jerudong", area: "Jerudong", district: "Brunei-Muara", distance: "13.4", time: "19", hours: "06:00–23:00", weekend: "07:00–23:00", fuels: [0,1,3], open: true, amen: "Station Shop · Toilets · Air & water", map: [121, 83] },
+  { name: "Tutong", area: "Pekan Tutong", district: "Tutong", distance: "39.0", time: "35", hours: "07:00–20:00", weekend: "07:00–20:00", fuels: [1,2,3], open: true, amen: "Shop · Air & water", map: [61, 151] },
+  { name: "Bangar", area: "Bangar", district: "Temburong", distance: "46.5", time: "42", hours: "06:00–09:00", weekend: "07:00–09:00", fuels: [0,1,3], open: false, amen: "Toilets · Air & water", map: [255, 253] },
+  { name: "Seria", area: "Seria", district: "Belait", distance: "94.2", time: "72", hours: "07:00–21:00", weekend: "07:00–21:00", fuels: [0,1,3], open: true, amen: "Station Shop · Toilets", map: [10, 248] }
 ];
 
 const providers = [
@@ -607,9 +619,9 @@ const providers = [
 ];
 
 const rewards = [
-  { name: ["Iced latte", "Latte ais"], category: ["Drink", "Minuman"], description: ["A cold coffee from Shell Select.", "Kopi sejuk dari Shell Select."], points: 300, art: "latte" },
-  { name: ["Tapioca chips", "Kerepek ubi kayu"], category: ["Snack", "Makanan ringan"], description: ["Crispy tapioca chips from Shell Select.", "Kerepek ubi kayu rangup dari Shell Select."], points: 450, art: "chips" },
-  { name: ["Shell tote bag", "Beg tote Shell"], category: ["Merchandise", "Barangan"], description: ["A reusable Shell tote bag.", "Beg tote Shell yang boleh diguna semula."], points: 1200, art: "tote" }
+  { name: ["Iced latte", "Latte ais"], category: ["Drink", "Minuman"], description: ["A cold coffee from the station shop.", "Kopi sejuk dari kedai stesen."], points: 300, art: "latte" },
+  { name: ["Tapioca chips", "Kerepek ubi kayu"], category: ["Snack", "Makanan ringan"], description: ["Crispy tapioca chips from the station shop.", "Kerepek ubi kayu rangup dari kedai stesen."], points: 450, art: "chips" },
+  { name: ["Isi dulu tote bag", "Beg tote Isi dulu"], category: ["Merchandise", "Barangan"], description: ["A reusable Isi dulu tote bag.", "Beg tote Isi dulu yang boleh diguna semula."], points: 1200, art: "tote" }
 ];
 
 const tabs = {
@@ -630,7 +642,7 @@ const topUp = ["Top up", "Tambah nilai"];
 const available = ["Available balance", "Baki tersedia"];
 const walletBalance = ["Wallet balance", "Baki dompet"];
 const sampleTransactions = [
-  { label: ["Shop purchase", "Pembelian kedai"], detail: "08 Dec · Shell Gadong", amount: -450, icon: "store" },
+  { label: ["Shop purchase", "Pembelian kedai"], detail: "08 Dec · Gadong", amount: -450, icon: "store" },
   { label: ["Wallet top-up", "Tambah nilai dompet"], detail: ["07 Dec · Sample card", "07 Dis · Kad contoh"], amount: 1700, icon: "wallet" }
 ];
 const state = {
@@ -649,7 +661,7 @@ const copy = (en, bm) => read([en, bm]);
 const currency = (amount) => (amount / 100).toFixed(2);
 const money = (amount) => `<span class="money"><small>BND</small> <b>${currency(amount)}</b></span>`;
 const icon = (name) => `<span class="icon icon-${name}" aria-hidden="true">${icons[name]}</span>`;
-const brand = `<span class="brand-mark" aria-hidden="true">${figmaArt.brand}</span>`;
+const brand = `<span class="brand-mark" aria-hidden="true">${icons.fuel}</span>`;
 const heading = (title, detail = "") => `<div class="heading"><h1>${read(title)}</h1>${detail ? `<p class="description">${read(detail)}</p>` : ""}</div>`;
 const note = (text) => `<p class="note">${read(text)}</p>`;
 const button = (title, action, style = "", attributes = "") => `<button class="action ${style}" type="button" data-action="${action}" ${attributes}>${read(title)}</button>`;
@@ -657,7 +669,7 @@ const badge = (station) => `<span class="badge ${station.open ? "" : "closed"}">
 const chevron = icon("chevron");
 const getDirections = ["Get directions", "Dapatkan arah"];
 const stationDetails = ["Station details", "Butiran stesen"];
-const foreignInfo = ["Shell V-Power is the eligible grade in this prototype. Verify local requirements before travel.", "Shell V-Power ialah gred yang layak dalam prototaip ini. Semak syarat tempatan sebelum perjalanan."];
+const foreignInfo = ["Performance fuel is the eligible grade in this prototype. Verify local requirements before travel.", "Minyak berprestasi tinggi ialah gred yang layak dalam prototaip ini. Semak syarat tempatan sebelum perjalanan."];
 const fuelPay = ["Pay for fuel", "Bayar minyak"];
 const shopPay = ["Pay in store", "Bayar di kedai"];
 const pay = ["Pay", "Bayar"];
@@ -722,7 +734,7 @@ function render(resetScroll = false, focusAction = undefined) {
   const basicHeader = !sectionTitles[screen];
   document.documentElement.lang = state.language ? "ms" : "en";
   header.innerHTML = `<div class="header-row">
-    ${basicHeader ? `<button class="bare header-title brand" data-action="go:home">${brand} Shell Brunei</button>` :
+    ${basicHeader ? `<button class="bare header-title brand" data-action="go:home">${brand} Isi dulu</button>` :
       `<div class="header-title"><button class="icon-button" data-action="back" aria-label="${copy("Back", "Kembali")}">${icon("back")}</button><span>${read(sectionTitles[screen])}</span></div>`}
     <div class="header-actions">
       ${accessPage ? "" : `<button class="icon-button profile" data-action="go:profile" aria-label="${read(profile)}">${icon("user")}</button>`}
@@ -731,7 +743,7 @@ function render(resetScroll = false, focusAction = undefined) {
         <button type="button" data-action="language:1" lang="ms" aria-label="Bahasa Melayu" aria-pressed="${Boolean(state.language)}">BM</button>
       </div>
     </div>
-  </div>${state.foreign && !accessPage ? `<p class="visitor-banner">${copy("Foreign vehicle mode on · Shell V-Power eligible", "Mod kenderaan asing aktif · Shell V-Power layak")}</p>` : ""}`;
+  </div>${state.foreign && !accessPage ? `<p class="visitor-banner">${copy("Foreign vehicle mode on · Performance fuel eligible", "Mod kenderaan asing aktif · minyak berprestasi tinggi layak")}</p>` : ""}`;
 
   const tab = activeTab(screen);
   navigation.hidden = accessPage;
@@ -797,7 +809,7 @@ function home() {
   ${visitorToggle()}
   <section class="card row between wallet-glance">
     <div class="row"><span class="round-icon accent">${icon("wallet")}</span><div><small class="muted">${read(walletBalance)}</small><h3>${money(state.balance)}</h3></div></div>
-    ${button(topUp, "startTopup", "yellow")}
+    ${button(topUp, "startTopup", "secondary")}
   </section>
   <div class="heading"><h2>${copy("Current fuel prices", "Harga minyak semasa")}</h2>
     ${note(["Sample prices · Updated 09 Dec 2026, 09:00 BNT", "Harga contoh · Dikemas kini 09 Dis 2026, 09:00 BNT"])}
@@ -807,7 +819,7 @@ function home() {
       <strong class="fuel-name dot ${grade.color}">${grade.name} ${state.foreign && !i ? `<small class="accent">${copy("Eligible", "Layak")}</small>` : ""}</strong>
       <strong class="${i === 0 ? "accent" : ""}">BND ${currency(grade.price)} / L</strong>
     </div>`).join("")}</section>
-  ${note(["Unofficial driver app concept. Station hours, availability and prices are sample data.", "Konsep aplikasi pemandu tidak rasmi. Waktu operasi, ketersediaan dan harga ialah data contoh."])}`;
+  ${note(["Station hours, availability and prices are sample data.", "Waktu operasi, ketersediaan dan harga ialah data contoh."])}`;
 }
 
 function filteredStations() {
@@ -836,7 +848,7 @@ function stationFinder() {
   </div>
   <div class="row wrap">
     <button class="chip" data-action="openOnly" aria-pressed="${state.openOnly}">${icon("clock")} ${copy("Open now", "Buka sekarang")}</button>
-    <button class="chip" data-action="go:grade" ${state.grade >= 0 ? 'aria-pressed="true"' : ""}>${icon("filter")} ${state.foreign ? copy("V-Power only", "V-Power sahaja") : state.grade < 0 ? read(fg) : fuel[state.grade].short} ${chevron}</button>
+    <button class="chip" data-action="go:grade" ${state.grade >= 0 ? 'aria-pressed="true"' : ""}>${icon("filter")} ${state.foreign ? copy("Performance fuel only", "Minyak berprestasi tinggi sahaja") : state.grade < 0 ? read(fg) : fuel[state.grade].short} ${chevron}</button>
   </div>
   ${state.map ? mapView(entries) : ""}
   ${state.map && entries.length ? note(["Tap an Open or Closed pin for station details.", "Tekan pin Buka atau Tutup untuk butiran stesen."]) : ""}
@@ -853,8 +865,8 @@ function stationFinder() {
 function gradeFilter() {
   if (state.foreign) {
     return heading(["Filter by fuel grade", "Tapis mengikut gred minyak"]) +
-      `<section class="yellow-panel"><h3>${copy("V-Power only", "V-Power sahaja")}</h3>${note(foreignInfo)}</section>` +
-      button(["Show V-Power stations", "Lihat stesen V-Power"], "back");
+      `<section class="highlight-panel"><h3>${copy("Performance fuel only", "Minyak berprestasi tinggi sahaja")}</h3>${note(foreignInfo)}</section>` +
+      button(["Show eligible stations", "Lihat stesen yang layak"], "back");
   }
   const options = [{ name: copy("All grades", "Semua gred"), color: "ink" }, ...fuel];
   return heading(["Filter by fuel grade", "Tapis mengikut gred minyak"]) + options.map((grade, index) => `
@@ -905,11 +917,11 @@ function drawMap(canvas) {
   ctx.strokeStyle = "white";
   ctx.lineWidth = 11;
   ctx.stroke();
-  ctx.strokeStyle = "#c41925";
+  ctx.strokeStyle = "#08665d";
   ctx.lineWidth = 6;
   ctx.stroke();
 
-  for (const [a, b, radius, color] of [[177, 128, 8, "#23679c"], [x, y, 11, "#a6101d"]]) {
+  for (const [a, b, radius, color] of [[177, 128, 8, "#23679c"], [x, y, 11, "#06433e"]]) {
     ctx.beginPath();
     ctx.arc(a, b, radius, 0, 2 * Math.PI);
     ctx.fillStyle = color;
@@ -928,8 +940,8 @@ function balancePanel(style, actions = "") {
 }
 
 function walletPage() {
-  return `${heading(["Shell Wallet", "Dompet Shell"])}
-  ${balancePanel("wallet-panel decorated", `<div class="columns">${button(topUp, "startTopup", "yellow")}${button(pay, "go:pay")}</div>`)}
+  return `${heading(["Isi dulu Wallet", "Dompet Isi dulu"])}
+  ${balancePanel("wallet-panel decorated", `<div class="columns">${button(topUp, "startTopup", "secondary")}${button(pay, "go:pay")}</div>`)}
   <div class="row between"><h2>${read(recentTransactions)}</h2><small class="muted"><strong>BND</strong></small></div>
   <section class="card divided" aria-label="${read(recentTransactions)}">${state.transactions.map((entry) => `
     <div class="transaction">
@@ -944,8 +956,8 @@ function walletPage() {
 const progress = (step, total) => `<div class="progress" role="progressbar" aria-label="${copy("Progress", "Kemajuan")}" aria-valuemin="0" aria-valuemax="${total}" aria-valuenow="${step}">
   ${Array.from({ length: total }, (_, index) => `<span class="${index < step ? "done" : ""}"></span>`).join("")}
 </div>`;
-const currencyPanel = (label, value) => `<div class="yellow-panel"><span class="eyebrow">${read(label)}</span><div class="figure" aria-live="polite">${money(value)}</div></div>`;
-const stationSummary = (station) => `<section class="yellow-panel"><span class="eyebrow">${read(stationLabel)}</span><h3>${station.name}</h3></section>`;
+const currencyPanel = (label, value) => `<div class="highlight-panel"><span class="eyebrow">${read(label)}</span><div class="figure" aria-live="polite">${money(value)}</div></div>`;
+const stationSummary = (station) => `<section class="highlight-panel"><span class="eyebrow">${read(stationLabel)}</span><h3>${station.name}</h3></section>`;
 
 function topupAmount() {
   return `${progress(1, 3)}${heading(["Enter an amount", "Masukkan jumlah"], ["Whole BND amounts from 1 to 999.", "Jumlah BND bulat dari 1 hingga 999."])}
@@ -986,7 +998,7 @@ function topupReceipt() {
 
 function payPage() {
   return `${heading(["Pay with Wallet", "Bayar dengan Dompet"], ["Use your balance at a sample participating station.", "Gunakan baki anda di stesen contoh yang mengambil bahagian."])}
-  ${balancePanel("yellow-panel")}
+  ${balancePanel("highlight-panel")}
   ${listItem(fuelPay, ["Choose your station and pump", "Pilih stesen dan pam anda"], "fuel", "go:fuelStation")}
   ${listItem(shopPay, ["Scan the checkout QR code", "Imbas kod QR di kaunter"], "qr", "go:shopScan")}`;
 }
@@ -1012,7 +1024,7 @@ function fuelRows(order) {
 function fuelAmountPage() {
   return `${progress(3, 4)}${heading(chooseAmount, ["Select how much fuel to pay for.", "Pilih jumlah minyak yang ingin dibayar."])}
   ${summary(fuelRows(route))}
-  ${[2000,4000,6000].map((amount, i) => button("BND " + currency(amount), "fuelAmount:" + amount, i ? "outline" : "yellow")).join("")}`;
+  ${[2000,4000,6000].map((amount, i) => button("BND " + currency(amount), "fuelAmount:" + amount, i ? "outline" : "secondary")).join("")}`;
 }
 
 function fuelReview() {
@@ -1025,13 +1037,13 @@ function fuelReview() {
 
 function shopScan() {
   return `${progress(1, 2)}${heading(["Scan the store QR", "Imbas QR kedai"], ["Use the QR code shown at checkout.", "Gunakan kod QR yang ditunjukkan di kaunter."])}
-  <div class="qr-stage"><figure><span class="scanner-code" aria-hidden="true">${figmaArt.qr}</span><figcaption class="eyebrow">Shell Gadong · ${copy("Sample QR", "QR contoh")}</figcaption></figure></div>
+  <div class="qr-stage"><figure><span class="scanner-code" aria-hidden="true">${figmaArt.qr}</span><figcaption class="eyebrow">Gadong · ${copy("Sample QR", "QR contoh")}</figcaption></figure></div>
   ${button(["Scan sample QR", "Imbas QR contoh"], "scan")}
   ${note(["QR scanning is simulated.", "Imbasan QR disimulasikan."])}`;
 }
 
 function shopReview() {
-  return `${progress(2, 2)}${heading(["Review shop payment", "Semak pembayaran kedai"], "Shell Select · Shell Gadong")}
+  return `${progress(2, 2)}${heading(["Review shop payment", "Semak pembayaran kedai"], "Station Shop · Gadong")}
   ${summary([[["Iced tea × 1", "Teh ais × 1"], money(300)], [["Tapioca chips × 1", "Kerepek ubi kayu × 1"], money(500)], [totalLabel, money(route.amount)], [walletBalance, money(state.balance)]], 2)}
   ${note(simulation)}${button(["Confirm shop payment", "Sahkan pembayaran kedai"], "confirmPayment")}
   ${button(cancel, "back", "outline")}`;
@@ -1048,7 +1060,7 @@ function insufficientPage() {
 
 function paymentReceipt() {
   const fuelOrder = route.kind === "fuelReview";
-  const details = fuelOrder ? fuelRows(route) : [[stationLabel, "Shell Gadong"], [["Merchant", "Peniaga"], "Shell Select"]];
+  const details = fuelOrder ? fuelRows(route) : [[stationLabel, "Gadong"], [["Merchant", "Peniaga"], "Station Shop"]];
   return `${result(fuelOrder ? ["Fuel payment complete", "Pembayaran minyak selesai"] : ["Shop payment complete", "Pembayaran kedai selesai"],
     simulation, [...details, [["Amount paid", "Jumlah dibayar"], money(route.amount)], [["Updated balance", "Baki dikemas kini"], money(route.balance)]])}
   ${button(backWallet, "go:wallet")}`;
@@ -1059,8 +1071,8 @@ function artwork(reward, large = false) {
 }
 
 function rewardsPage() {
-  return `${heading(["Shell Rewards", "Ganjaran Shell"])}
-  <div class="yellow-panel points-panel decorated">
+  return `${heading(["Isi dulu Rewards", "Ganjaran Isi dulu"])}
+  <div class="highlight-panel points-panel decorated">
     <div class="row between"><span class="eyebrow">${copy("Available points", "Mata tersedia")}</span><span class="round-icon">${icon("gift")}</span></div>
     <div class="figure">${state.points} <small>${read(points)}</small></div>
   </div>
@@ -1083,7 +1095,7 @@ function rewardPage() {
   ${summary([[["Points required", "Mata diperlukan"], reward.points + " " + read(points)], [["Your points", "Mata anda"], state.points]])}
   ${reward.points > state.points ? note([ `You need ${reward.points - state.points} more points to redeem this reward.`, `Anda memerlukan ${reward.points - state.points} mata lagi untuk menebus ganjaran ini.`]) : button(redeem, "reviewReward")}
   ${button(backRewards, "go:rewards", "outline")}
-  ${note(["Sample reward at participating Shell Select shops.", "Ganjaran contoh di kedai Shell Select yang mengambil bahagian."])}`;
+  ${note(["Sample reward at participating station shops.", "Ganjaran contoh di kedai stesen yang mengambil bahagian."])}`;
 }
 
 function rewardConfirm() {
@@ -1097,7 +1109,7 @@ function rewardConfirm() {
 
 function rewardCode() {
   return `${result(["Ready to redeem", "Sedia untuk ditebus"], ["This sample code demonstrates in-store redemption.", "Kod contoh ini menunjukkan penebusan di kedai."], [])}
-  <div class="yellow-panel"><span class="eyebrow">${copy("Sample in-store code", "Kod contoh dalam kedai")}</span><strong class="medium-figure accent">${route.code}</strong></div>
+  <div class="highlight-panel"><span class="eyebrow">${copy("Sample in-store code", "Kod contoh dalam kedai")}</span><strong class="medium-figure accent">${route.code}</strong></div>
   ${summary([[["Reward", "Ganjaran"], rewards[route.reward].name], [["Updated points", "Mata dikemas kini"], route.points]])}
   ${button(backRewards, "go:rewards")}`;
 }
@@ -1112,7 +1124,7 @@ const demoAccessNote = ["Sample account flow. Continue with the demo details.", 
 
 function profilePage() {
   return `${heading(profile)}
-  <section class="yellow-panel"><span class="round-icon accent">${icon("user")}</span><h2>${demoAccount.name}</h2><p>${demoAccount.email}</p></section>
+  <section class="highlight-panel"><span class="round-icon accent">${icon("user")}</span><h2>${demoAccount.name}</h2><p>${demoAccount.email}</p></section>
   <h3>${copy("Account details", "Butiran akaun")}</h3>
   ${summary([[["Language", "Bahasa"], copy("English", "Bahasa Melayu")], [["Vehicle mode", "Mod kenderaan"], state.foreign ? copy("Foreign-registered", "Berdaftar asing") : copy("Local", "Tempatan")], [walletBalance, money(state.balance)], [["Reward points", "Mata ganjaran"], state.points]])}
   ${button(menu, "go:menu", "outline")}
@@ -1132,9 +1144,9 @@ function accessField(label, value, type = "text") {
 
 function splashPage() {
   return `<section class="stack splash">
-    <div class="splash-art" aria-hidden="true">${figmaArt.splash}</div>${heading(["Welcome to Shell Brunei", "Selamat datang ke Shell Brunei"], ["Find fuel, pay with Wallet and redeem rewards.", "Cari minyak, bayar dengan Dompet dan tebus ganjaran."])}
+    <div class="splash-art" aria-hidden="true">${figmaArt.splash}</div>${heading(["Welcome to Isi dulu", "Selamat datang ke Isi dulu"], ["Find a fuel station, compare prices and try wallet payments and rewards.", "Cari stesen minyak, bandingkan harga dan cuba pembayaran dompet serta ganjaran."])}
     ${button(["Get started", "Mula"], "go:login")}${button(["Continue as guest", "Teruskan sebagai tetamu"], "go:home", "outline")}
-    ${note(["Unofficial driver app concept", "Konsep aplikasi pemandu tidak rasmi"])}
+    ${note(["Interactive demo using sample data", "Demo interaktif menggunakan data contoh"])}
   </section>`;
 }
 
@@ -1291,7 +1303,7 @@ function performAction(action) {
       completed.add(order.orderId);
       const isFuel = screen === "fuelReview";
       postTransaction(-order.amount, isFuel ? ["Fuel purchase", "Pembelian minyak"] : ["Shop purchase", "Pembelian kedai"],
-        isFuel ? stations[order.station].name : "Shell Select · Shell Gadong", isFuel ? "fuel" : "store");
+        isFuel ? stations[order.station].name : "Station Shop · Gadong", isFuel ? "fuel" : "store");
       go("paymentReceipt", { kind: screen, station, pump, amount, balance: state.balance }, true);
       break;
     }
@@ -1308,7 +1320,7 @@ function performAction(action) {
       const reward = rewards[route.reward];
       if (reward.points <= state.points) {
         state.points -= reward.points;
-        state.redemption = { reward: route.reward, points: state.points, code: route.reward === 0 ? "SHL–0427" : "SHL–0863" };
+        state.redemption = { reward: route.reward, points: state.points, code: route.reward === 0 ? "ISI–0427" : "ISI–0863" };
         go("rewardCode", state.redemption, true);
       }
       break;
