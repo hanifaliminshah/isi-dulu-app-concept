@@ -678,19 +678,21 @@ const backPayment = ["Back to payment", "Kembali ke pembayaran"];
 const chooseAmount = ["Choose an amount", "Pilih jumlah"];
 
 const initialTab = location.hash.slice(1);
-let route = { screen: Object.hasOwn(tabs, initialTab) ? initialTab : "home" };
-history.replaceState(route, "", route.screen === "home" ? location.pathname + location.search : "#" + route.screen);
+const demoStart = "splash";
+let route = { screen: Object.hasOwn(tabs, initialTab) ? initialTab : demoStart };
+const urlForScreen = (screen) => screen === demoStart ? location.pathname + location.search : "#" + screen;
+history.replaceState(route, "", urlForScreen(route.screen));
 
 function go(screen, data = {}, replace = false) {
   const parent = replace ? route.parent : true;
   route = { screen, ...data, parent };
-  history[replace ? "replaceState" : "pushState"](route, "", "#" + screen);
+  history[replace ? "replaceState" : "pushState"](route, "", urlForScreen(screen));
   render(true);
 }
 
 function back() {
   if (route.parent) history.back();
-  else go("home", {}, true);
+  else go(demoStart, {}, true);
 }
 
 function activeTab(screen) {
@@ -1329,7 +1331,7 @@ document.addEventListener("keydown", (event) => {
 
 window.addEventListener("popstate", (event) => {
   if (!event.state || !Object.hasOwn(pages, event.state.screen)) {
-    go("home", {}, true);
+    go(demoStart, {}, true);
     return;
   }
   route = event.state;
