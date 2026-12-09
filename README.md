@@ -1,10 +1,8 @@
-# Isi dulu
+# Isi dulu App Concept
 
 **[Open the live demo](https://hanifaliminshah.github.io/isi-dulu-app-concept/)**
 
 On the welcome screen, choose **Continue as guest** to explore.
-
-Isi dulu
 
 Isi dulu is a bilingual fuel-station app concept for Brunei. It starts with a familiar question: Stesen masih buka kah? Drivers can check which stations are open, see what fuel is available and how much it costs, then try paying for fuel or shop purchases from one wallet.
 
