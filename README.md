@@ -1,6 +1,6 @@
 # Isi dulu
 
-**[Open the live demo](https://hanifaliminshah.github.io/brune-shellfuelstation-concept/)**
+**[Open the live demo](https://hanifaliminshah.github.io/isi-dulu-app-concept/)**
 
 On the welcome screen, choose **Continue as guest** to explore.
 
